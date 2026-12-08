@@ -69,6 +69,7 @@ a{color:var(--green)}
 </header>
 
 <style>
+.herobg{position:relative;background:linear-gradient(180deg,rgba(244,246,241,.68),rgba(244,246,241,.86)),var(--hero-bg,linear-gradient(135deg,#EEF3E8,#DEE8D6));background-size:cover;background-position:center;background-repeat:no-repeat}
 .hero{display:flex;flex-direction:column;gap:28px;padding-block:24px 40px}
 .pitch h1{font-size:clamp(29px,3.2vw + 17px,54px);letter-spacing:-.02em}
 .pitch .lede{margin:14px 0 0;font-size:16.5px;color:var(--soft);max-width:540px}
@@ -116,6 +117,7 @@ form.q{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 }
 </style>
 <main id="top">
+<div class="herobg">
 <section class="wrap hero">
 <div class="pitch">
 <p class="kick">Bulk export from Neemuch, Madhya Pradesh</p>
@@ -173,21 +175,25 @@ form.q{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 </div>
 </div>
 </section>
+</div>
 
 <style>
 .prod{background:var(--card);border-block:1px solid var(--line)}
 .prod .wrap{padding-block:44px}
 .prod .intro{margin:10px 0 22px;font-size:16px;color:var(--mute);max-width:620px}
 .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
-.card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:4px 12px;padding:16px 16px 16px 18px;background:var(--bg);border:1px solid var(--line);border-radius:12px;color:var(--ink);text-align:left;font:inherit;cursor:pointer;touch-action:manipulation;transition:border-color .15s,transform .15s,background-color .15s}
+.card{display:flex;align-items:stretch;padding:0;overflow:hidden;background:var(--bg);border:1px solid var(--line);border-radius:12px;color:var(--ink);text-align:left;font:inherit;cursor:pointer;touch-action:manipulation;transition:border-color .15s,transform .15s,background-color .15s}
 .card:active{background:#EBF0E6;border-color:var(--green)}
-.card .row{grid-column:1/-1;display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.thumb{flex:none;width:98px;background:var(--line)}
+.thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.body{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;padding:13px 8px 13px 14px}
+.card .row{display:flex;align-items:center;gap:8px;margin-bottom:2px}
 .card .row svg{display:none}
 .tag{font-size:12px;font-weight:600;color:var(--sunText);background:var(--sunBg);padding:3px 10px;border-radius:999px;white-space:nowrap}
-.card .nm{font-family:'Bricolage Grotesque',sans-serif;font-size:19px;font-weight:700;line-height:1.2}
-.card .bt{grid-column:1;font-size:13px;font-style:italic;color:var(--mute)}
-.card .bl{grid-column:1/-1;margin-top:4px;font-size:14.5px;line-height:1.5;color:var(--soft)}
-.card .go{grid-column:2;grid-row:2/4;align-self:center;width:36px;height:36px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:0;color:var(--green)}
+.card .nm{font-family:'Bricolage Grotesque',sans-serif;font-size:18px;font-weight:700;line-height:1.2}
+.card .bt{font-size:13px;font-style:italic;color:var(--mute)}
+.card .bl{margin-top:4px;font-size:14px;line-height:1.5;color:var(--soft)}
+.card .go{flex:none;align-self:center;width:36px;height:36px;margin-right:12px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:0;color:var(--green)}
 .card .go::after{content:"";width:8px;height:8px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:translateX(-1px) rotate(45deg)}
 .cta-card{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:20px 18px;background:var(--green);border-radius:12px;color:#fff;text-decoration:none}
 .cta-card:active{background:var(--green2)}
@@ -198,12 +204,14 @@ form.q{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
   .prod .wrap{padding-block:72px}
   .prod .intro{margin:12px 0 36px;font-size:17px}
   .grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
-  .card{display:flex;flex-direction:column;gap:10px;padding:24px}
-  .card .row{justify-content:space-between;width:100%;margin:0}
+  .card{flex-direction:column;align-items:stretch;padding:0;gap:0}
+  .thumb{width:100%;aspect-ratio:16/10}
+  .body{gap:8px;padding:20px 22px 6px}
+  .card .row{justify-content:space-between;width:100%;margin-bottom:0}
   .card .row svg{display:block}
   .card .nm{font-size:22px}
   .card .bl{margin:0;font-size:15px}
-  .card .go{width:auto;height:auto;margin-top:auto;padding-top:6px;border:0;border-radius:0;background:none;font-size:16px;font-weight:600;display:block;align-self:auto}
+  .card .go{align-self:flex-start;margin:auto 0 0;padding:2px 22px 20px;width:auto;height:auto;border:0;border-radius:0;background:none;font-size:16px;font-weight:600}
   .card .go::after{display:none}
   .cta-card{padding:24px;min-height:220px;gap:10px}
   .cta-card .nm{font-size:22px}
@@ -321,7 +329,9 @@ form.q{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 .ov{position:fixed;inset:0;z-index:50;background:rgba(24,38,29,.55);display:none;align-items:flex-end;justify-content:center}
 .ov.on{display:flex;animation:fade .2s ease-out}
 .dlg{position:relative;width:100%;max-height:88vh;max-height:88dvh;display:flex;flex-direction:column;background:#fff;border-radius:20px 20px 0 0;overflow:hidden;animation:up .26s cubic-bezier(.2,.8,.2,1)}
-.dlg::before{content:"";position:absolute;top:8px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:4px;background:#D3DACE}
+.dlg::before{content:"";position:absolute;top:8px;left:50%;z-index:1;width:40px;height:4px;margin-left:-20px;border-radius:4px;background:rgba(255,255,255,.7)}
+.dhero{flex:none;width:100%;aspect-ratio:16/9;background:var(--line);overflow:hidden}
+.dhero img{display:block;width:100%;height:100%;object-fit:cover}
 .dbody{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:28px 20px 8px}
 .dfoot{padding:12px 20px calc(12px + var(--safeB));border-top:1px solid var(--line);background:#fff}
 .x{position:absolute;top:16px;right:14px;z-index:1;width:44px;height:44px;border:0;border-radius:50%;background:var(--bg);cursor:pointer;display:flex;align-items:center;justify-content:center}
@@ -350,6 +360,7 @@ form.q{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 <div class="ov" id="ov">
 <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dName">
 <button class="x" type="button" id="xBtn" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#18261D" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<div class="dhero"><img id="dImg" alt=""></div>
 <div class="dbody">
 <span class="tag" id="dTag"></span>
 <h2 id="dName"></h2>
@@ -366,6 +377,13 @@ form.q{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
   // Edit these two lines with your details. Leave WHATSAPP empty to hide WhatsApp links.
   const EMAIL = 'shivansh@crosswavepacks.com';
   const WHATSAPP = ''; // digits with country code, e.g. '919876543210'
+
+  // Images: placeholders are used until you add real photos. To use your own,
+  // set a URL/path here. Leave '' and {} to keep the placeholders.
+  const HERO_IMAGE = '';
+  const PRODUCT_IMAGES = {
+    // 'Ashwagandha Root': 'images/root.jpg',
+  };
 
   const common = [
     ['MOQ', 'Shared with your quote'],
@@ -394,10 +412,41 @@ form.q{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const leaf = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#24543A" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l8-8"/></svg>';
 
+  // Placeholder image generators (SVG data URIs). Swap via HERO_IMAGE / PRODUCT_IMAGES above.
+  const svgURI = (x) => 'data:image/svg+xml,' + encodeURIComponent(x);
+  const phImg = (c1, c2) => svgURI(
+    "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 260'>" +
+    "<defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='" + c1 + "'/><stop offset='1' stop-color='" + c2 + "'/></linearGradient></defs>" +
+    "<rect width='400' height='260' fill='url(#g)'/>" +
+    "<g opacity='0.3' fill='none' stroke='#ffffff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'>" +
+    "<g transform='translate(200,132) scale(5.4) translate(-12,-13)'><path d='M5 19c0-8 5-13 14-14-1 9-6 14-14 14z'/><path d='M5 19l8-8'/></g>" +
+    "<g transform='translate(292,92) scale(2.6) translate(-12,-12)'><path d='M5 19c0-8 5-13 14-14-1 9-6 14-14 14z'/><path d='M5 19l8-8'/></g>" +
+    "</g></svg>");
+  const palettes = [['#3C6B49', '#24543A'], ['#6E8F5A', '#4C7A57'], ['#2E5E52', '#1C4A3E'], ['#C26B3C', '#9B4A22'], ['#8A6D3B', '#6E552B']];
+  products.forEach((p, i) => { p.img = PRODUCT_IMAGES[p.name] || phImg(palettes[i % palettes.length][0], palettes[i % palettes.length][1]); });
+
+  // Hero background: placeholder botanical scene unless HERO_IMAGE is set.
+  const heroSvg =
+    "<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='560' viewBox='0 0 1200 560' preserveAspectRatio='xMidYMid slice'>" +
+    "<defs><linearGradient id='sky' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#EEF3E8'/><stop offset='1' stop-color='#DEE8D6'/></linearGradient>" +
+    "<radialGradient id='sun' cx='0.82' cy='0.2' r='0.55'><stop offset='0' stop-color='#F2CD8C' stop-opacity='0.85'/><stop offset='1' stop-color='#F2CD8C' stop-opacity='0'/></radialGradient></defs>" +
+    "<rect width='1200' height='560' fill='url(#sky)'/><rect width='1200' height='560' fill='url(#sun)'/>" +
+    "<circle cx='980' cy='120' r='64' fill='#E7B569' opacity='0.5'/>" +
+    "<path d='M0 410 Q300 345 620 395 T1200 385 L1200 560 L0 560 Z' fill='#CBDDBF' opacity='0.75'/>" +
+    "<path d='M0 455 Q360 395 720 450 T1200 440 L1200 560 L0 560 Z' fill='#A6C39C' opacity='0.8'/>" +
+    "<path d='M0 505 Q420 455 820 500 T1200 495 L1200 560 L0 560 Z' fill='#6E9A74'/>" +
+    "<g fill='none' stroke='#4C7A57' stroke-width='2' stroke-linecap='round' opacity='0.4'>" +
+    "<g transform='translate(70,120) scale(3.2) rotate(-12)'><path d='M5 19c0-8 5-13 14-14-1 9-6 14-14 14z'/><path d='M5 19l8-8'/></g>" +
+    "<g transform='translate(1050,150) scale(3.6) rotate(18)'><path d='M5 19c0-8 5-13 14-14-1 9-6 14-14 14z'/><path d='M5 19l8-8'/></g>" +
+    "<g transform='translate(240,250) scale(2.4) rotate(30)'><path d='M5 19c0-8 5-13 14-14-1 9-6 14-14 14z'/><path d='M5 19l8-8'/></g></g></svg>";
+  document.documentElement.style.setProperty('--hero-bg', HERO_IMAGE ? 'url("' + HERO_IMAGE + '")' : 'url("' + svgURI(heroSvg) + '")');
+
   const grid = document.getElementById('grid');
   grid.insertAdjacentHTML('afterbegin', products.map((p, i) =>
-    '<button type="button" class="card" data-i="' + i + '"><span class="row">' + leaf + '<span class="tag">' + esc(p.tag) + '</span></span>' +
-    '<span class="nm">' + esc(p.name) + '</span><span class="bt">' + esc(p.bot) + '</span><span class="bl">' + esc(p.blurb) + '</span>' +
+    '<button type="button" class="card" data-i="' + i + '">' +
+    '<span class="thumb"><img src="' + p.img + '" alt="" loading="lazy"></span>' +
+    '<span class="body"><span class="row">' + leaf + '<span class="tag">' + esc(p.tag) + '</span></span>' +
+    '<span class="nm">' + esc(p.name) + '</span><span class="bt">' + esc(p.bot) + '</span><span class="bl">' + esc(p.blurb) + '</span></span>' +
     '<span class="go">View details →</span></button>').join(''));
 
   const ov = document.getElementById('ov');
@@ -422,6 +471,7 @@ form.q{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
     document.getElementById('dName').textContent = p.name;
     document.getElementById('dBot').textContent = p.bot;
     document.getElementById('dBlurb').textContent = p.blurb;
+    { const im = document.getElementById('dImg'); im.src = p.img; im.alt = p.name; }
     document.getElementById('dSpecs').innerHTML = p.specs.concat(common).map(([k, v]) => '<dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd>').join('');
     sheet.scrollTop = 0;
     ov.classList.add('on');
