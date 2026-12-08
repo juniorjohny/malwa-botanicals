@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4F6F1">
+<meta name="format-detection" content="telephone=no">
 <title>Malwa Botanicals</title>
 <meta name="description" content="Bulk ashwagandha root, powder and standardised extract, plus dehydrated capsicum, sourced in Neemuch, Madhya Pradesh and exported to your specification.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2324543A' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M5 19c0-8 5-13 14-14-1 9-6 14-14 14z'/%3E%3Cpath d='M5 19l8-8'/%3E%3C/svg%3E">
@@ -12,37 +14,51 @@
 <style>
 /* VOICE: plain, trade-like, confident. IDEA: a mandi buyer's spec sheet.
    PICTURE: the quote form itself, first screen. COLOUR: leaf green on pale sage, turmeric accent.
-   TYPE: Bricolage Grotesque headings, Inter body. LAYOUT: pitch + form, then products, proof, steps. */
-:root{color-scheme:light;--bg:#F4F6F1;--card:#fff;--ink:#18261D;--soft:#3D4C42;--mute:#56645B;--line:#DDE3D8;--green:#24543A;--green2:#163826;--sun:#E0A44A;--sunText:#8A5510;--sunBg:#FBEFD9;--night:#18261D}
+   TYPE: Bricolage Grotesque headings, Inter body. LAYOUT: pitch + form, then products, proof, steps.
+   MOBILE FIRST: base styles target phones; min-width media queries add the larger layouts. */
+:root{color-scheme:light;--bg:#F4F6F1;--card:#fff;--ink:#18261D;--soft:#3D4C42;--mute:#56645B;--line:#DDE3D8;--green:#24543A;--green2:#163826;--sun:#E0A44A;--sunText:#8A5510;--sunBg:#FBEFD9;--night:#18261D;--pad:16px;--headH:60px;--safeB:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:'Bricolage Grotesque',Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
-a{color:var(--green)}a:hover{color:var(--green2)}
-.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:8px;background:var(--green);color:#fff;font-weight:600;text-decoration:none;border:0;font:inherit;font-weight:600;cursor:pointer}
-.btn:hover{background:var(--green2);color:#fff}
-.btn.ghost{background:transparent;color:var(--green);border:1px solid var(--green)}
-.btn.ghost:hover{background:var(--green);color:#fff}
-.kick{margin:0 0 12px;font-size:14px;font-weight:600;color:var(--sunText)}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--headH) + 12px);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:'Bricolage Grotesque',Inter,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+p{text-wrap:pretty}
+a{color:var(--green)}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:max(var(--pad),env(safe-area-inset-left,0px)) max(var(--pad),env(safe-area-inset-right,0px))}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:10px;background:var(--green);color:#fff;text-decoration:none;border:0;font:inherit;font-weight:600;cursor:pointer;touch-action:manipulation;transition:background-color .15s,transform .1s}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:transparent;color:var(--green);box-shadow:inset 0 0 0 1.5px var(--green)}
+.kick{margin:0 0 10px;font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--sunText)}
+.sec-h{font-size:clamp(26px,2.4vw + 17px,40px);letter-spacing:-.01em}
 :focus-visible{outline:2px solid var(--green);outline-offset:2px}
+@media(hover:hover){
+  a:hover{color:var(--green2)}
+  .btn:hover{background:var(--green2);color:#fff}
+  .btn.ghost:hover{background:var(--green);color:#fff}
+}
+@media(min-width:600px){:root{--pad:24px;--headH:68px}.kick{font-size:14px;margin-bottom:12px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 
 <style>
-.top{position:sticky;top:0;z-index:20;background:rgba(244,246,241,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-block:12px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:21px}
-.nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;font-weight:500;font-size:15px}
-.nav a:not(.btn){color:var(--soft);text-decoration:none}
-.nav a:not(.btn):hover{color:var(--green)}
-@media(max-width:700px){.nav a:not(.btn){display:none}}
+.top{position:sticky;top:0;z-index:20;background:rgba(244,246,241,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:var(--headH)}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:clamp(16px,1.2vw + 12px,21px);white-space:nowrap}
+.logo svg{width:24px;height:24px;flex:none}
+.nav{display:flex;align-items:center;gap:22px;font-weight:500;font-size:15px}
+.nav a:not(.btn){display:none;color:var(--soft);text-decoration:none}
+.nav .btn{display:none;min-height:44px;padding:0 18px;font-size:15px;border-radius:8px;white-space:nowrap}
+@media(min-width:760px){
+  .nav a:not(.btn){display:inline}
+  .nav .btn{display:inline-flex}
+  .logo svg{width:28px;height:28px}
+}
+@media(hover:hover){.nav a:not(.btn):hover{color:var(--green)}}
 </style>
 <header class="top">
 <div class="wrap">
-<a class="logo" href="#top"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#24543A" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l8-8"/></svg>Malwa Botanicals</a>
+<a class="logo" href="#top"><svg viewBox="0 0 24 24" fill="none" stroke="#24543A" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l8-8"/></svg>Malwa Botanicals</a>
 <nav class="nav" aria-label="Main">
 <a href="#products">Products</a>
 <a href="#why">Why Neemuch</a>
@@ -53,30 +69,51 @@ a{color:var(--green)}a:hover{color:var(--green2)}
 </header>
 
 <style>
-.hero{display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start;padding-block:56px 72px}
-.pitch{flex:1 1 460px;padding-top:20px}
-.pitch h1{font-size:clamp(36px,5vw,54px);letter-spacing:-.02em}
-.pitch .lede{margin:22px 0 0;font-size:18px;color:var(--soft);max-width:540px}
-.ctas{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px}
-.ticks{margin:36px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:10px 24px;font-size:15px;color:var(--soft)}
-.ticks li{display:flex;align-items:center;gap:8px}
-.formcard{flex:1 1 400px;max-width:520px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(22px,3vw,32px);box-shadow:0 12px 32px rgba(24,38,29,.08)}
-.formcard h2{font-size:28px}
-.formcard .sub{margin:8px 0 22px;font-size:15px;color:var(--mute)}
-form.q{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.hero{display:flex;flex-direction:column;gap:28px;padding-block:24px 40px}
+.pitch h1{font-size:clamp(29px,3.2vw + 17px,54px);letter-spacing:-.02em}
+.pitch .lede{margin:14px 0 0;font-size:16.5px;color:var(--soft);max-width:540px}
+.ctas{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ctas .btn{padding-inline:12px;white-space:nowrap}
+.ticks{margin:20px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--soft)}
+.ticks li{display:flex;align-items:center;gap:6px;padding:5px 10px 5px 8px;background:var(--card);border:1px solid var(--line);border-radius:999px}
+.ticks svg{flex:none}
+.formcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 12px 32px rgba(24,38,29,.08)}
+.formcard h2{font-size:24px}
+.formcard .sub{margin:6px 0 18px;font-size:14.5px;color:var(--mute)}
+form.q{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 .q label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500}
-.q .full{grid-column:1/-1}
-.q input,.q select,.q textarea{width:100%;min-height:46px;padding:10px 12px;border:1px solid #C9D1C4;border-radius:8px;font:inherit;font-size:16px;color:var(--ink);background:#fff}
-.q textarea{resize:vertical;min-height:84px}
+.q .opt{font-weight:400;color:var(--mute)}
+.q input,.q select,.q textarea{width:100%;min-height:48px;padding:10px 12px;border:1px solid #C9D1C4;border-radius:10px;font:inherit;font-size:16px;color:var(--ink);background:#fff;-webkit-appearance:none;appearance:none}
+.q select{padding-right:38px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%2356645B' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center}
+.q textarea{resize:vertical;min-height:88px}
 .q input:focus,.q select:focus,.q textarea:focus{outline:2px solid var(--green);outline-offset:1px;border-color:var(--green)}
-.q .btn{min-height:52px;font-size:16px}
-.q .fine{margin:0;font-size:13px;color:var(--mute)}
+.q .btn{width:100%;min-height:52px;font-size:16px}
+.q .btn:disabled{opacity:.7}
+.q .fine{margin:0;font-size:13px;color:var(--mute);text-align:center}
 .q .err{margin:0;font-size:14px;color:#9B1C1C;display:none}
 .hp{position:absolute;left:-9999px}
-.thanks{display:none;text-align:center;padding:40px 4px}
+.thanks{display:none;text-align:center;padding:32px 4px}
 .thanks h2{margin:14px 0 8px}
 .thanks p{margin:0;color:var(--soft)}
-@media(max-width:520px){form.q{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:560px){
+  .formcard{padding:28px}
+  .formcard h2{font-size:28px}
+  form.q{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .q .full{grid-column:1/-1}
+  .q .fine{text-align:left}
+}
+@media(min-width:600px){
+  .ctas{display:flex;flex-wrap:wrap;gap:12px}
+  .pitch .lede{font-size:18px;margin-top:22px}
+}
+@media(min-width:960px){
+  .hero{flex-direction:row;align-items:flex-start;gap:48px;padding-block:56px 72px}
+  .pitch{flex:1 1 460px;padding-top:20px}
+  .formcard{flex:1 1 400px;max-width:520px;padding:32px}
+  .ctas{margin-top:28px}
+  .ticks{margin-top:36px;gap:10px 24px;font-size:15px}
+  .ticks li{padding:0;background:none;border:0;gap:8px}
+}
 </style>
 <main id="top">
 <section class="wrap hero">
@@ -86,9 +123,9 @@ form.q{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 <p class="lede">Whole root, powder and standardised extract for manufacturers and importers. Tell us your grade, quantity and destination, and we'll send specs, samples and a quote.</p>
 <div class="ctas"><a class="btn" href="#quote">Get a quote</a><a class="btn ghost" href="#products">See products</a></div>
 <ul class="ticks">
-<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#24543A" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>IEC registered exporter</li>
-<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#24543A" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>GST &amp; Udyam registered</li>
-<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#24543A" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Lab COA with every batch</li>
+<li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#24543A" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>IEC registered exporter</li>
+<li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#24543A" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>GST &amp; Udyam registered</li>
+<li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#24543A" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Lab COA with every batch</li>
 </ul>
 </div>
 
@@ -99,10 +136,10 @@ form.q{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 <form class="q" id="quoteForm" name="quote" method="POST" action="https://script.google.com/macros/s/AKfycbwxh37iwa5phA01F7ZO7jL9yNLdMtNTWBNk-MPxEn3-24sSGPGEbLlM4Un8TjszZRLIBw/exec">
 <input type="hidden" name="page" id="f-page" value="">
 <p class="hp"><label>Leave this empty<input name="company_website" tabindex="-1" autocomplete="off"></label></p>
-<label>Full name<input type="text" name="name" id="f-name" required autocomplete="name"></label>
-<label>Company<input type="text" name="company" id="f-company" required autocomplete="organization"></label>
-<label>Work email<input type="email" name="email" id="f-email" required autocomplete="email"></label>
-<label>WhatsApp / phone<input type="tel" name="phone" id="f-phone" autocomplete="tel" placeholder="With country code"></label>
+<label>Full name<input type="text" name="name" id="f-name" required autocomplete="name" autocapitalize="words" enterkeyhint="next"></label>
+<label>Company<input type="text" name="company" id="f-company" required autocomplete="organization" autocapitalize="words" enterkeyhint="next"></label>
+<label>Work email<input type="email" name="email" id="f-email" required autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" enterkeyhint="next"></label>
+<label>WhatsApp / phone<input type="tel" name="phone" id="f-phone" autocomplete="tel" inputmode="tel" placeholder="With country code" enterkeyhint="next"></label>
 <label>Product
 <select name="product" id="f-product" required>
 <option value="">Select a product</option>
@@ -121,8 +158,8 @@ form.q{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 <option>1 – 5 MT</option>
 <option>5 MT+ / recurring</option>
 </select></label>
-<label class="full">Destination country<input type="text" name="country" id="f-country" required autocomplete="country-name"></label>
-<label class="full">Spec or notes (optional)<textarea name="notes" id="f-notes" rows="3" placeholder="Grade, mesh, withanolide %, packaging, target date"></textarea></label>
+<label class="full">Destination country<input type="text" name="country" id="f-country" required autocomplete="country-name" autocapitalize="words" enterkeyhint="next"></label>
+<label class="full"><span>Spec or notes <span class="opt">(optional)</span></span><textarea name="notes" id="f-notes" rows="3" placeholder="Grade, mesh, withanolide %, packaging, target date" enterkeyhint="done"></textarea></label>
 <button class="btn full" type="submit" id="sendBtn">Send enquiry</button>
 <p class="err full" id="formErr" role="alert"></p>
 <p class="fine full">We use your details only to reply to this enquiry. <a href="privacy.html">Privacy policy</a></p>
@@ -139,44 +176,73 @@ form.q{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 
 <style>
 .prod{background:var(--card);border-block:1px solid var(--line)}
-.prod .wrap{padding-block:72px}
-.prod h2,.why h2,.steps h2{font-size:clamp(30px,4vw,40px);letter-spacing:-.01em}
-.prod .intro{margin:12px 0 36px;font-size:17px;color:var(--mute);max-width:620px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
-.card{display:flex;flex-direction:column;gap:10px;padding:24px;background:var(--bg);border:1px solid var(--line);border-radius:12px;color:var(--ink);text-align:left;font:inherit;cursor:pointer;transition:border-color .15s,transform .15s}
-.card:hover{border-color:var(--green);transform:translateY(-2px)}
-.card .row{display:flex;justify-content:space-between;align-items:center;width:100%}
-.tag{font-size:12px;font-weight:600;color:var(--sunText);background:var(--sunBg);padding:4px 10px;border-radius:999px}
-.card .nm{font-family:'Bricolage Grotesque',sans-serif;font-size:22px;font-weight:700}
-.card .bt{font-size:13px;font-style:italic;color:var(--mute)}
-.card .bl{font-size:15px;color:var(--soft)}
-.card .go{margin-top:auto;padding-top:6px;font-weight:600;color:var(--green)}
-.cta-card{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:24px;background:var(--green);border-radius:12px;color:#fff;text-decoration:none;min-height:220px}
-.cta-card:hover{background:var(--green2);color:#fff}
-.cta-card .nm{font-family:'Bricolage Grotesque',sans-serif;font-size:22px;font-weight:700}
-.cta-card .bl{color:#DCE8DF}
+.prod .wrap{padding-block:44px}
+.prod .intro{margin:10px 0 22px;font-size:16px;color:var(--mute);max-width:620px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:4px 12px;padding:16px 16px 16px 18px;background:var(--bg);border:1px solid var(--line);border-radius:12px;color:var(--ink);text-align:left;font:inherit;cursor:pointer;touch-action:manipulation;transition:border-color .15s,transform .15s,background-color .15s}
+.card:active{background:#EBF0E6;border-color:var(--green)}
+.card .row{grid-column:1/-1;display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.card .row svg{display:none}
+.tag{font-size:12px;font-weight:600;color:var(--sunText);background:var(--sunBg);padding:3px 10px;border-radius:999px;white-space:nowrap}
+.card .nm{font-family:'Bricolage Grotesque',sans-serif;font-size:19px;font-weight:700;line-height:1.2}
+.card .bt{grid-column:1;font-size:13px;font-style:italic;color:var(--mute)}
+.card .bl{grid-column:1/-1;margin-top:4px;font-size:14.5px;line-height:1.5;color:var(--soft)}
+.card .go{grid-column:2;grid-row:2/4;align-self:center;width:36px;height:36px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:0;color:var(--green)}
+.card .go::after{content:"";width:8px;height:8px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:translateX(-1px) rotate(45deg)}
+.cta-card{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:20px 18px;background:var(--green);border-radius:12px;color:#fff;text-decoration:none}
+.cta-card:active{background:var(--green2)}
+.cta-card .nm{font-family:'Bricolage Grotesque',sans-serif;font-size:20px;font-weight:700}
+.cta-card .bl{color:#DCE8DF;font-size:15px}
+.cta-card .ar{margin-top:4px;font-weight:600}
+@media(min-width:640px){
+  .prod .wrap{padding-block:72px}
+  .prod .intro{margin:12px 0 36px;font-size:17px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
+  .card{display:flex;flex-direction:column;gap:10px;padding:24px}
+  .card .row{justify-content:space-between;width:100%;margin:0}
+  .card .row svg{display:block}
+  .card .nm{font-size:22px}
+  .card .bl{margin:0;font-size:15px}
+  .card .go{width:auto;height:auto;margin-top:auto;padding-top:6px;border:0;border-radius:0;background:none;font-size:16px;font-weight:600;display:block;align-self:auto}
+  .card .go::after{display:none}
+  .cta-card{padding:24px;min-height:220px;gap:10px}
+  .cta-card .nm{font-size:22px}
+}
+@media(hover:hover){
+  .card:hover{border-color:var(--green);transform:translateY(-2px)}
+  .cta-card:hover{background:var(--green2);color:#fff}
+}
 </style>
 <section class="prod" id="products">
 <div class="wrap">
 <p class="kick">Products</p>
-<h2>What we supply</h2>
+<h2 class="sec-h">What we supply</h2>
 <p class="intro">Open a product to see forms, specs and packing. Every grade can be adjusted to your requirement.</p>
 <div class="grid" id="grid">
-<a class="cta-card" href="#quote"><span class="nm">Have your own spec sheet?</span><span class="bl">Share it and we'll source to match, including herbs not listed here.</span><span style="margin-top:6px;font-weight:600">Send your requirement →</span></a>
+<a class="cta-card" href="#quote"><span class="nm">Have your own spec sheet?</span><span class="bl">Share it and we'll source to match, including herbs not listed here.</span><span class="ar">Send your requirement →</span></a>
 </div>
 </div>
 </section>
 
 <style>
-.why{padding-block:72px}
-.why h2{margin-bottom:36px;max-width:720px}
-.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:32px}
-.three h3{font-family:Inter,sans-serif;font-size:19px;font-weight:600;margin-bottom:8px}
-.three p{margin:0;color:var(--soft)}
+.why{padding-block:44px}
+.why .sec-h{margin-bottom:24px;max-width:720px}
+.three{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.three > div{padding-left:16px;border-left:3px solid var(--sun)}
+.three h3{font-family:Inter,sans-serif;font-size:17px;font-weight:600;line-height:1.3;margin-bottom:4px}
+.three p{margin:0;font-size:15px;color:var(--soft)}
+@media(min-width:640px){
+  .why{padding-block:72px}
+  .why .sec-h{margin-bottom:36px}
+  .three{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:32px}
+  .three > div{padding-left:0;border-left:0}
+  .three h3{font-size:19px;margin-bottom:8px}
+  .three p{font-size:16px}
+}
 </style>
 <section class="wrap why" id="why">
 <p class="kick">Why Neemuch</p>
-<h2>Sourced where India's ashwagandha is traded</h2>
+<h2 class="sec-h">Sourced where India's ashwagandha is traded</h2>
 <div class="three">
 <div><h3>At the source</h3><p>We're based in Neemuch, the Malwa region's main mandi for ashwagandha, so we see the crop, grade and price first-hand.</p></div>
 <div><h3>Bought against your order</h3><p>We procure to your spec after you confirm, not from old stock, so each lot is fresh and matches your approved sample.</p></div>
@@ -186,19 +252,33 @@ form.q{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 
 <style>
 .steps{background:var(--night);color:#fff}
-.steps .wrap{padding-block:72px}
-.steps h2{margin-bottom:36px}
-.steps ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px;counter-reset:s}
-.steps li{border-top:2px solid var(--sun);padding-top:16px;counter-increment:s}
-.steps li::before{content:"Step " counter(s);font-size:14px;font-weight:600;color:var(--sun)}
-.steps h3{font-family:Inter,sans-serif;font-size:19px;font-weight:600;margin:8px 0 6px}
+.steps .wrap{padding-block:44px}
+.steps .sec-h{margin-bottom:24px}
+.steps ol{margin:0;padding:0;list-style:none;display:grid;counter-reset:s}
+.steps li{position:relative;padding:0 0 22px 46px;counter-increment:s}
+.steps li:last-child{padding-bottom:0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--sun);color:var(--night);font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.steps li::after{content:"";position:absolute;left:14px;top:36px;bottom:6px;width:2px;background:rgba(224,164,74,.35)}
+.steps li:last-child::after{display:none}
+.steps h3{font-family:Inter,sans-serif;font-size:17px;font-weight:600;line-height:1.3;margin:4px 0 2px}
 .steps p{margin:0;font-size:15px;color:#C9D4CC}
-.steps .btn{margin-top:44px;background:var(--sun);color:var(--night)}
-.steps .btn:hover{background:#F0B65E;color:var(--night)}
+.steps .btn{margin-top:28px;width:100%;background:var(--sun);color:var(--night)}
+@media(min-width:640px){
+  .steps .wrap{padding-block:72px}
+  .steps .sec-h{margin-bottom:36px}
+  .steps ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px}
+  .steps li{padding:16px 0 0;border-top:2px solid var(--sun)}
+  .steps li::before{content:"Step " counter(s);position:static;width:auto;height:auto;border-radius:0;background:none;color:var(--sun);font-weight:600;display:block}
+  .steps li::after{display:none}
+  .steps h3{font-size:19px;margin:8px 0 6px}
+  .steps .btn{margin-top:44px;width:auto}
+}
+@media(min-width:1000px){.steps ol{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(hover:hover){.steps .btn:hover{background:#F0B65E;color:var(--night)}}
 </style>
 <section class="steps" id="process">
 <div class="wrap">
-<h2>How an order works</h2>
+<h2 class="sec-h">How an order works</h2>
 <ol>
 <li><h3>Share your requirement</h3><p>Product, grade, quantity and destination.</p></li>
 <li><h3>Get specs and a quote</h3><p>FOB or CIF pricing with a spec sheet.</p></li>
@@ -211,8 +291,10 @@ form.q{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 </main>
 
 <style>
-.foot .wrap{padding-block:44px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;font-size:14px;color:var(--mute)}
+.foot .wrap{padding-block:36px calc(36px + 76px + var(--safeB));display:flex;flex-direction:column;gap:20px;font-size:14px;line-height:1.7;color:var(--mute)}
 .foot strong{font-family:'Bricolage Grotesque',sans-serif;font-size:18px;color:var(--ink)}
+.foot a{display:inline-block;padding-block:4px}
+@media(min-width:760px){.foot .wrap{padding-block:44px;flex-direction:row;flex-wrap:wrap;justify-content:space-between;gap:24px;line-height:1.55}.foot a{padding:0}}
 </style>
 <footer class="foot">
 <div class="wrap">
@@ -222,28 +304,60 @@ form.q{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 </footer>
 
 <style>
-.ov{position:fixed;inset:0;z-index:50;background:rgba(24,38,29,.55);display:none;align-items:center;justify-content:center;padding:20px}
-.ov.on{display:flex}
-.dlg{position:relative;width:100%;max-width:640px;max-height:90vh;overflow-y:auto;background:#fff;border-radius:16px;padding:clamp(22px,4vw,32px)}
-.x{position:absolute;top:14px;right:14px;width:44px;height:44px;border:0;border-radius:8px;background:var(--bg);cursor:pointer;display:flex;align-items:center;justify-content:center}
-.dlg h2{font-size:30px;margin:12px 0 4px;padding-right:48px}
+/* Sticky quote bar: phones only, hidden while the hero buttons or the form are on screen */
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:10px;padding:10px max(var(--pad),env(safe-area-inset-left,0px)) calc(10px + var(--safeB));background:rgba(244,246,241,.96);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .22s ease;visibility:hidden}
+.mbar.show{transform:none;visibility:visible}
+.mbar .btn{flex:1;min-height:48px}
+.mbar .wa{background:#fff;color:var(--green);box-shadow:inset 0 0 0 1.5px var(--green)}
+@media(min-width:760px){.mbar{display:none}}
+</style>
+<div class="mbar" id="mbar" aria-hidden="true">
+<a class="btn" href="#quote" tabindex="-1">Get a quote</a>
+<a class="btn wa" href="#" tabindex="-1" style="display:none">WhatsApp us</a>
+</div>
+
+<style>
+/* Product details: bottom sheet on phones, centred dialog from 640px */
+.ov{position:fixed;inset:0;z-index:50;background:rgba(24,38,29,.55);display:none;align-items:flex-end;justify-content:center}
+.ov.on{display:flex;animation:fade .2s ease-out}
+.dlg{position:relative;width:100%;max-height:88vh;max-height:88dvh;display:flex;flex-direction:column;background:#fff;border-radius:20px 20px 0 0;overflow:hidden;animation:up .26s cubic-bezier(.2,.8,.2,1)}
+.dlg::before{content:"";position:absolute;top:8px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:4px;background:#D3DACE}
+.dbody{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:28px 20px 8px}
+.dfoot{padding:12px 20px calc(12px + var(--safeB));border-top:1px solid var(--line);background:#fff}
+.x{position:absolute;top:16px;right:14px;z-index:1;width:44px;height:44px;border:0;border-radius:50%;background:var(--bg);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.dlg h2{font-size:26px;margin:12px 0 4px;padding-right:48px}
 .dlg .bt{margin:0;font-size:14px;font-style:italic;color:var(--mute)}
-.dlg .bl{margin:14px 0 0;color:var(--soft)}
-.dlg dl{margin:22px 0 0;display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);border-top:1px solid var(--line);font-size:15px}
-.dlg dt,.dlg dd{margin:0;padding:11px 0;border-bottom:1px solid var(--line)}
+.dlg .bl{margin:12px 0 0;color:var(--soft);font-size:15.5px}
+.dlg dl{margin:18px 0 0;display:grid;grid-template-columns:minmax(0,108px) minmax(0,1fr);border-top:1px solid var(--line);font-size:14.5px}
+.dlg dt,.dlg dd{margin:0;padding:10px 0;border-bottom:1px solid var(--line)}
 .dlg dt{color:var(--mute);padding-right:12px}
 .dlg dd{font-weight:500}
-.dlg .btn{width:100%;margin-top:22px;min-height:52px}
+.dlg .btn{width:100%;min-height:52px}
+@keyframes up{from{transform:translateY(100%)}}
+@keyframes fade{from{opacity:0}}
+@media(min-width:640px){
+  .ov{align-items:center;padding:20px}
+  .dlg{max-width:640px;max-height:90vh;border-radius:16px;animation:none}
+  .dlg::before{display:none}
+  .dbody{padding:32px 32px 8px}
+  .dfoot{padding:16px 32px 28px;border-top:0}
+  .x{border-radius:8px}
+  .dlg h2{font-size:30px}
+  .dlg dl{grid-template-columns:minmax(0,150px) minmax(0,1fr);font-size:15px}
+  .dlg dt,.dlg dd{padding:11px 0}
+}
 </style>
 <div class="ov" id="ov">
 <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dName">
 <button class="x" type="button" id="xBtn" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#18261D" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<div class="dbody">
 <span class="tag" id="dTag"></span>
 <h2 id="dName"></h2>
 <p class="bt" id="dBot"></p>
 <p class="bl" id="dBlurb"></p>
 <dl id="dSpecs"></dl>
-<a class="btn" href="#quote" id="dQuote">Request a quote for this product</a>
+</div>
+<div class="dfoot"><a class="btn" href="#quote" id="dQuote">Request a quote for this product</a></div>
 </div>
 </div>
 
@@ -287,7 +401,19 @@ form.q{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
     '<span class="go">View details →</span></button>').join(''));
 
   const ov = document.getElementById('ov');
-  let current = null, lastFocus = null;
+  const sheet = ov.querySelector('.dbody');
+  let current = null, lastFocus = null, scrollY = 0;
+  const lockScroll = () => {
+    // position:fixed lock so iOS Safari doesn't scroll the page behind the sheet
+    scrollY = window.scrollY;
+    Object.assign(document.body.style, { position: 'fixed', top: -scrollY + 'px', left: '0', right: '0', overflow: 'hidden' });
+  };
+  const unlockScroll = () => {
+    Object.assign(document.body.style, { position: '', top: '', left: '', right: '', overflow: '' });
+    document.documentElement.style.scrollBehavior = 'auto';
+    window.scrollTo(0, scrollY);
+    document.documentElement.style.scrollBehavior = '';
+  };
   const open = (i) => {
     const p = products[i];
     current = p;
@@ -297,25 +423,44 @@ form.q{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
     document.getElementById('dBot').textContent = p.bot;
     document.getElementById('dBlurb').textContent = p.blurb;
     document.getElementById('dSpecs').innerHTML = p.specs.concat(common).map(([k, v]) => '<dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd>').join('');
+    sheet.scrollTop = 0;
     ov.classList.add('on');
-    document.body.style.overflow = 'hidden';
-    document.getElementById('xBtn').focus();
+    lockScroll();
+    document.getElementById('xBtn').focus({ preventScroll: true });
   };
-  const close = () => {
+  const close = (restoreFocus = true) => {
     ov.classList.remove('on');
-    document.body.style.overflow = '';
-    if (lastFocus) lastFocus.focus();
+    unlockScroll();
+    if (restoreFocus && lastFocus) lastFocus.focus({ preventScroll: true });
   };
   grid.addEventListener('click', (e) => { const b = e.target.closest('.card'); if (b) open(+b.dataset.i); });
-  document.getElementById('xBtn').addEventListener('click', close);
+  document.getElementById('xBtn').addEventListener('click', () => close());
   ov.addEventListener('click', (e) => { if (e.target === ov) close(); });
   ov.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+
+  // Swipe the sheet down to close (phones)
+  const dlg = ov.querySelector('.dlg');
+  let y0 = null, dy = 0;
+  dlg.addEventListener('touchstart', (e) => { y0 = (sheet.scrollTop <= 0 || !sheet.contains(e.target)) ? e.touches[0].clientY : null; dy = 0; }, { passive: true });
+  dlg.addEventListener('touchmove', (e) => {
+    if (y0 === null) return;
+    dy = Math.max(0, e.touches[0].clientY - y0);
+    if (dy > 0) { dlg.style.transition = 'none'; dlg.style.transform = 'translateY(' + dy + 'px)'; }
+  }, { passive: true });
+  dlg.addEventListener('touchend', () => {
+    if (y0 === null) return;
+    dlg.style.transition = 'transform .2s ease';
+    dlg.style.transform = '';
+    if (dy > 90) close();
+    y0 = null;
+  });
+
   document.getElementById('dQuote').addEventListener('click', (e) => {
     e.preventDefault();
     if (current) document.getElementById('f-product').value = current.name;
-    close();
+    close(false);
     document.getElementById('quote').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    setTimeout(() => document.getElementById('f-qty').focus({ preventScroll: true }), 400);
+    setTimeout(() => document.getElementById('f-qty').focus({ preventScroll: true }), 450);
   });
 
   // Contact details
@@ -323,6 +468,20 @@ form.q{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
   if (WHATSAPP) {
     document.querySelectorAll('a.wa').forEach((a) => { a.href = 'https://wa.me/' + WHATSAPP; a.style.display = ''; if (a.textContent === 'WhatsApp') a.textContent = '+' + WHATSAPP; });
     document.querySelectorAll('.wa-line').forEach((el) => { el.style.display = ''; });
+  }
+
+  // Sticky quote bar on phones: show once the hero buttons scroll away, hide while the form is visible
+  const mbar = document.getElementById('mbar');
+  let ctasVisible = true, formVisible = false, sent = false;
+  const syncBar = () => {
+    const show = !ctasVisible && !formVisible && !sent;
+    mbar.classList.toggle('show', show);
+    mbar.setAttribute('aria-hidden', String(!show));
+    mbar.querySelectorAll('a').forEach((a) => { a.tabIndex = show ? 0 : -1; });
+  };
+  if (!('IntersectionObserver' in window)) { ctasVisible = false; syncBar(); } else {
+    new IntersectionObserver(([en]) => { ctasVisible = en.isIntersecting; syncBar(); }).observe(document.querySelector('.ctas'));
+    new IntersectionObserver(([en]) => { formVisible = en.isIntersecting; syncBar(); }, { rootMargin: '0px 0px -15% 0px' }).observe(document.getElementById('quote'));
   }
 
   // Form: sends the enquiry to the Google Apps Script backend (saved to the Leads sheet + email alert)
@@ -342,7 +501,9 @@ form.q{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
       document.getElementById('formArea').style.display = 'none';
       const t = document.getElementById('thanks');
       t.style.display = 'block';
-      t.focus();
+      t.focus({ preventScroll: true });
+      document.getElementById('quote').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      sent = true; syncBar();
       if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead', { product: form.product.value });
     } catch (ex) {
       err.textContent = "Sorry, your enquiry didn't go through. Please try again, or email us at " + EMAIL + '.';
